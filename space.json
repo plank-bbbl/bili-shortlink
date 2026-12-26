@@ -1,0 +1,8 @@
+{
+  "description": "B 站短链工具：粘贴视频链接/BV 号/av 号生成视频分享短链（顺带尝试国际版 bili.im 版）；粘贴会员购、活动页、直播、专栏等 *.bilibili.com 站内链接生成商业短链；国内每条同时给 b23.tv 版、同码 bili2233.cn 微信版和 bili22.cn/bili23.cn/bili33.cn 镜像域名版；粘贴 bilibili.tv 链接或填 aid/ep/mid 生成国际版 bili.im 短链（逆向 Bstation APP 分享接口）；也能解析 b23.tv、bili2233.cn、镜像域名和 bili.im 短链看完整跳转链和最终落地链接。",
+  "entry": "client/dist/index.html",
+  "name": "B站短链生成",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "bzhan-duan-lian-sheng-cheng"
+}
