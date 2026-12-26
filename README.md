@@ -29,14 +29,28 @@ b23.tv · bili2233.cn · bili22/23/33.cn · bili.im
 
 ## 🚀 快速开始
 
+本项目是 Muse TypeScript 空间源码。脱离 Muse 独立运行需要前置仓库 [muse-space-runtime](https://github.com/plank-bbbl/muse-space-runtime)（`@hatch/space-sdk` 兼容包 + 独立服务端）：
+
 ```bash
+# 1. 拉前置环境和本仓库
+git clone https://github.com/plank-bbbl/muse-space-runtime.git
 git clone https://github.com/plank-bbbl/bili-shortlink.git
+
+# 2. 把 @hatch/space-sdk 依赖换成前置仓库
 cd bili-shortlink
+#    编辑 package.json:
+#    "@hatch/space-sdk": "file:/opt/hatch/skills/spaces/ts-runtime/dist/space-sdk.tgz"
+#    改为:
+#    "@hatch/space-sdk": "file:../muse-space-runtime"
 bun install
+
+# 3. 一条命令跑起来（自动编译前端 + 数据库迁移 + 起服务）
+bun ../muse-space-runtime/bin/muse-space.ts dev . --port 3000
+# → http://localhost:3000
 ```
 
 > [!NOTE]
-> 本项目是 Muse TypeScript 空间源码，依赖 `@hatch/space-sdk` 运行时。在 Muse 中导入即可运行；脱离 Muse 部署时需替换 `defineAction` / `ctx.db` 等平台层，业务逻辑（`server/src/actions.ts`）不依赖平台，可直接移植到任意后端。
+> 在 Muse 中导入本源码即可直接运行，无需前置仓库。独立运行时 `ctx.invalidateQueries()` 为 no-op，详见 [muse-space-runtime](https://github.com/plank-bbbl/muse-space-runtime) 的已知不兼容说明。
 
 ## 📖 接口说明
 
